@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Client Review Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #ff6b35;
+      --orange-light: #ff8a50;
+      --dark: #0f0f1a;
+      --glass: rgba(20, 20, 40, 0.6);
+      --text: #e0e0ff;
+    }
+
+    * { margin:before, *:after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #0a0a14;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    /* Main Card */
+    .card {
+      width: 380px;
+      max-width: 92vw;
+      background: var(--dark);
+      border-radius: 28px;
+      padding: 4px; /* outer glow border */
+      background: linear-gradient(135deg, var(--orange), var(--orange-light));
+      background-size: 300% 300%;
+      animation: borderMove 8s ease infinite;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    @keyframes borderMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .card-inner {
+      background: var(--dark);
+      background: var(--dark);
+      border-radius: 26px;
+      padding: 40px 32px;
+      height: 580px;
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 107, 53, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Avatar */
+    .avatar {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 24px;
+      padding: 5px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, var(--orange), var(--orange-light));
+      position: relative;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--dark);
+    }
+
+    /* Name & Title */
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #fff, #ff9a6e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .role {
+      text-align: center;
+      color: var(--orange);
+      font-weight: 500;
+      margin-bottom: 32px;
+      letter-spacing: 1px;
+    }
+
+    /* Divider */
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,107,53,0.5), transparent);
+      margin: 32px 0;
+    }
+
+    /* Review Text */
+    .review {
+      font-size: 16px;
+      line-height: 1.7;
+      text-align: center;
+      color: #d0d0ff;
+      margin-bottom: 40px;
+      flex-grow: 1;
+    }
+
+    /* Buttons */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 14px 36px;
+      border-radius: 50px;
+      border: 2px solid var(--orange);
+      background: transparent;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    button:hover {
+      background: var(--orange);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255,107,53,0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .card { width: 95vw; }
+      .card-inner { padding: 32px 24px; height: 560px; }
+      h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="card-inner">
+      <div class="avatar">
+        <img id="imagee" src="https://img.freepik.com/free-vector/cute-boy-with-thumbs-up-cartoon-vector-icon-illustration-people-holiday-icon-isolated-flat-vector_138676-14665.jpg?semt=ais_hybrid&w=740&q=80" alt="Muhammad Sufiyan">
+      </div>
+
+      <h2 id="name">Richard</h2>
+      <p class="role" id="passion">Student & Developer</p>
+
+      <hr>
+
+      <p id="review">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita soluta dolores natus, culpa modi ab, ipsum architecto dicta eligendi, numquam ratione. Facilis dolores iure, sunt non tempora quibusdam eos temporibus!
+      </p>
+
+      <div class="buttons">
+        <button id="but2" onclick="prev()">Previous</button>
+        <button id="but1" onclick="next()">Next</button>
+      </div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html> 
